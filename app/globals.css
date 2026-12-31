@@ -1,1 +1,80 @@
 @import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --primary: #0a0a0a;
+  --secondary: #838382;
+  --accent: #dc2626;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0a0a0a;
+  --primary: #ededed;
+  --secondary: #656565;
+  --accent: #dc2626;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-quicksand);
+  --font-serif: var(--font-source-serif);
+  --font-mono: var(--font-geist-mono);
+  --animate-status-in: status-in 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-status-out: status-out 0.32s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes status-in {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(0.45em);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes status-out {
+  from {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(-0.35em);
+  }
+}
+
+body {
+  background: var(--background);
+  color: color-mix(in oklab, var(--primary) 90%, transparent);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--secondary) 10%, transparent)
+}
+
+/* KaTeX glyphs read larger than the body font at the same em, so size down. */
+.katex {
+  font-size: 0.92em;
+}
+
+.math-inline .katex {
+  font-size: 0.82em;
+}
+
+.math-display .katex {
+  font-size: 0.92em;
+}

@@ -117,6 +117,7 @@ export function formatPostDate(date: string) {
     day: "numeric",
     month: "long",
     year: "numeric",
+    timeZone: "UTC",
   });
 }
 
@@ -124,5 +125,6 @@ export function formatPostMonthYear(date: string) {
   return new Date(date).toLocaleDateString("en-US", {
     month: "short",
     year: "numeric",
+    timeZone: "UTC",
   });
 }
