@@ -15,7 +15,7 @@ export default function Header({
       {href && hrefText ? (
         <Link
           href={href}
-          className="font-semibold text-secondary mb-2 inline-block w-fit row-hover-underline lg:fixed lg:top-16 lg:left-[calc(50%-21.5rem)] lg:z-10 lg:mb-0 lg:-translate-x-full lg:whitespace-nowrap"
+          className="mb-2 hidden w-fit font-semibold text-secondary row-hover-underline sm:inline-block lg:fixed lg:top-16 lg:left-[calc(50%-21.5rem)] lg:z-10 lg:mb-0 lg:-translate-x-full lg:whitespace-nowrap"
         >
           {hrefText}
         </Link>
@@ -27,10 +27,10 @@ export default function Header({
       >
         <div className="flex min-w-0 items-center gap-2">
           <ThemeToggle />
-          <div className="font-semibold">{left}</div>
+          <div className="min-w-0 truncate font-semibold">{left}</div>
         </div>
         {center ? <div>{center}</div> : null}
-        <div className="flex items-baseline gap-3 text-secondary">
+        <div className="flex shrink-0 items-baseline gap-3 text-secondary">
           {right}
         </div>
       </div>
