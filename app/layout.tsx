@@ -29,7 +29,7 @@ const sourceSerif = Source_Serif_4({
 });
 
 const siteDescription =
-  "Yash is a Computer Science student at the University of Waterloo and a Business student at Wilfrid Laurier University. Since starting his full-stack development journey in 2021, he has grown especially passionate about backend technologies and scalable systems.";
+  "Yash Barve is a Toronto-based software engineer focused on scalable backend systems, currently working at Capital One.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://yhbarve.me"),
