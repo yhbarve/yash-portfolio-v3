@@ -35,8 +35,6 @@ WatDFS (Waterloo Distributed File System) is a high-performance, client-server s
   * It contains the global mutex used to protect the `open_files` map from concurrent access by multiple threads.
   * The `open_files` map contains all the files currently in the local cache.
 
-<!-- end list -->
-
 ``` cpp
 struct open_file_info {
     int local_fd;        // File descriptor for the local /tmp copy
@@ -149,8 +147,8 @@ All core requirements are implemented:
 
 # Error Codes
 
-| Error Code    | Description                                                                                                                                              |
-| :------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Error Code | Description|
+| -----------| ---------- |
 | **`-EMFILE`** | Returned when attempting to open an already locally open file, during an active async release (`release_pending = true`), or if too many files are open. |
 | **`-EACCES`** | Returned when requesting write access to a file currently being written to by another client.                                                            |
 | **`-EIO`**    | Returned if an internal RPC call fails unexpectedly or a chunked transfer is interrupted mid-loop.                                                       |

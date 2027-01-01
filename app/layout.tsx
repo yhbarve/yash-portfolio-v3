@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist_Mono, Josefin_Sans, Quicksand, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import "katex/dist/katex.min.css";
+import Footer from "./components/Footer";
 import { ThemeProvider } from "./components/ThemeProvider";
 import { getThemeBootScript } from "./theme";
 
@@ -108,7 +109,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="min-h-full flex flex-col bg-background text-[14px] leading-[1.5]">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          {children}
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );

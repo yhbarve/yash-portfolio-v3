@@ -49,7 +49,7 @@ async function BlogPost({
       left={post.title}
       right={<div className="date">{formatPostDate(post.date)}</div>}
     >
-      <div className="mt-8" data-theme-lock>
+      <div className="mt-8 px-2" data-theme-lock>
         <Markdown content={post.content} />
       </div>
     </Header>
@@ -64,7 +64,7 @@ export default function BlogPostPage({
   return (
     <article
       data-site-content
-      className="mx-auto w-full max-w-screen-sm px-2 py-8 sm:py-16"
+      className="mx-auto w-full max-w-screen-md px-2 pt-8 sm:pt-16 sm:pb-8 pb-4"
     >
       <Suspense
         fallback={<Header href="/blog" hrefText="Writings" left="" />}

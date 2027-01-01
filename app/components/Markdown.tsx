@@ -33,7 +33,7 @@ export default function Markdown({ content }: { content: string }) {
             </h2>
           ),
           h3: ({ children }) => (
-            <h3 className="mt-8 mb-2 font-semibold tracking-tight">
+            <h3 className="mt-10 mb-2 font-semibold tracking-tight">
               {children}
             </h3>
           ),
@@ -101,7 +101,7 @@ export default function Markdown({ content }: { content: string }) {
             }
 
             return (
-              <code className="rounded bg-primary/10 px-1.5 py-0.5 font-mono text-[0.9em]">
+              <code className="whitespace-nowrap rounded bg-primary/10 px-1.5 py-0.5 font-mono text-[0.9em]">
                 {children}
               </code>
             );
@@ -132,7 +132,7 @@ export default function Markdown({ content }: { content: string }) {
             </div>
           ),
           th: ({ children }) => (
-            <th className="border-b border-primary/20 px-3 py-2 font-semibold">
+            <th className="whitespace-nowrap border-b border-primary/20 px-3 py-2 font-semibold">
               {children}
             </th>
           ),

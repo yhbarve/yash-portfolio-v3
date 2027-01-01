@@ -11,19 +11,21 @@ export default function Header({
   children,
 }: HeaderInterface) {
   return (
-    <div className="relative px-2">
+    <div className="relative">
       {href && hrefText ? (
-        <Link
-          href={href}
-          className="mb-2 hidden w-fit font-semibold text-secondary row-hover-underline sm:inline-block lg:fixed lg:top-16 lg:left-[calc(50%-21.5rem)] lg:z-10 lg:mb-0 lg:-translate-x-full lg:whitespace-nowrap"
-        >
-          {hrefText}
-        </Link>
+        <div className="mb-2 hidden px-2 sm:block lg:pointer-events-none lg:absolute lg:inset-y-0 lg:right-full lg:z-10 lg:mb-0 lg:mr-4 lg:px-0">
+          <Link
+            href={href}
+            className="inline-block w-fit font-semibold text-secondary row-hover-underline lg:pointer-events-auto lg:sticky lg:top-16 lg:whitespace-nowrap"
+          >
+            {hrefText}
+          </Link>
+        </div>
       ) : null}
 
       <div
         data-theme-lock
-        className="header flex items-baseline justify-between gap-4 border-b-[0.5px] border-[var(--text-primary)] pb-2"
+        className="header flex items-baseline justify-between gap-4 border-b-[0.5px] border-[var(--text-primary)] px-2 pb-2"
       >
         <div className="flex min-w-0 items-center gap-2">
           <ThemeToggle />

@@ -19,7 +19,7 @@ export default function Home() {
   return (
     <div
       data-site-content
-      className="max-w-screen-md mx-auto px-2 py-8 sm:py-16 w-full"
+      className="max-w-screen-md mx-auto px-2 pt-8 sm:pt-16 pb-4 pb-8 w-full"
     >
       <Header left="Yash Barve" right={<RotatingText items={StatusData} />} />
       <Section title="Work" items={WorkData} />
