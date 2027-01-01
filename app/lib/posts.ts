@@ -4,11 +4,7 @@ import matter from "gray-matter";
 
 const postsDirectory = path.join(process.cwd(), "content/posts");
 
-export const POST_CATEGORIES = [
-  "Technical",
-  "Philosophical",
-  "Explore",
-] as const;
+export const POST_CATEGORIES = ["Technical", "Personal"] as const;
 
 export type PostCategory = (typeof POST_CATEGORIES)[number];
 
@@ -29,7 +25,6 @@ type PostFrontmatter = {
   title: string;
   date: string;
   summary: string;
-  published?: boolean;
   pin?: boolean;
   category?: string;
 };
@@ -56,10 +51,6 @@ function parsePost(filename: string): Post | null {
   const frontmatter = data as PostFrontmatter;
 
   if (!frontmatter.title || !frontmatter.date || !frontmatter.summary) {
-    return null;
-  }
-
-  if (frontmatter.published === false) {
     return null;
   }
 

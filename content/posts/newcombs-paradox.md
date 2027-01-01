@@ -2,25 +2,8 @@
 title: "Newcomb’s Paradox: The Wrong Choice I’d Still Make"
 date: "2026-03-18"
 summary: "Breaking down Newcomb’s Paradox and defending the two-boxing strategy"
-tags:
-  [
-    "thought-experiment",
-    "paradox",
-    "free-will",
-    "decision-making",
-    "game-theory",
-    "probability",
-    "rationality",
-    "expected utility",
-    "puzzle",
-    "behavioral-economics"
-  ]
+category: "Personal"
 pin: true
-author: "Yash Barve"
-category: "Explore"
-coverImage: "/blog/newcombs-paradox.png"
-coverImageCreditText: "Medium"
-coverImageCreditLink: "https://miro.medium.com/1*YZ3qcaFHb51qHJsvwi4NYw.png"
 ---
 
 # Introduction

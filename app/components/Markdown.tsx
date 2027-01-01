@@ -33,7 +33,7 @@ export default function Markdown({ content }: { content: string }) {
             </h2>
           ),
           h3: ({ children }) => (
-            <h3 className="mt-8 mb-2 font-semibold tracking-tight text-secondary">
+            <h3 className="mt-8 mb-2 font-semibold tracking-tight">
               {children}
             </h3>
           ),

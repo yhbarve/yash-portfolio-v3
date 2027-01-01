@@ -2,28 +2,8 @@
 title: "Counting to Infinity with Distance Vectors"
 date: "2026-05-05"
 summary: "And how to fix the count-to-infinity problem. Super interesting stuff!"
-tags:
-  [
-    "distance vector algorithm",
-    "count to infinity",
-    "routing algorithms",
-    "computer networking",
-    "bellman-ford",
-    "split horizon",
-    "poison reverse",
-    "link state",
-    "OSPF",
-    "BGP",
-    "RIP",
-    "network protocols"
-  ]
-published: true
-pin: true
-author: "Yash Barve"
 category: "Technical"
-coverImage: "/blog/distance-vector-algorithm/dva-cover.png"
-coverImageCreditText: "Gemini"
-coverImageCreditLink: "https://gemini.google.com/app"
+pin: true
 ---
 
 # Context

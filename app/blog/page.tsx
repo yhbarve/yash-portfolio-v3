@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function BlogPage() {
   return (
     <div className="mx-auto w-full max-w-screen-sm px-4 py-8 sm:py-16">
-      <Header back left="Writings" />
+      <Header href="/" hrefText="Home" left="Writings" />
       {POST_CATEGORIES.map((category) => (
         <Section
           key={category}

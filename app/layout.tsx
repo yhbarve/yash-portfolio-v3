@@ -3,7 +3,7 @@ import { Geist_Mono, Josefin_Sans, Quicksand, Source_Serif_4 } from "next/font/g
 import "./globals.css";
 import "katex/dist/katex.min.css";
 import { ThemeProvider } from "./components/ThemeProvider";
-import { getThemeCssVars } from "./theme";
+import { getThemeBootScript } from "./theme";
 
 const quicksand = Quicksand({
   variable: "--font-quicksand",
@@ -38,8 +38,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${quicksand.variable} ${josefinSans.variable} ${geistMono.variable} ${sourceSerif.variable} h-full antialiased`}
-      style={getThemeCssVars()}
+      suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{ __html: getThemeBootScript() }}
+        />
+      </head>
       <body className="min-h-full flex flex-col bg-background text-[14px] leading-[1.5]">
         <ThemeProvider>{children}</ThemeProvider>
       </body>

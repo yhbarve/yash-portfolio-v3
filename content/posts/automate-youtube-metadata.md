@@ -2,25 +2,8 @@
 title: "Automating YouTube Metadata Generation"
 date: "2026-07-14"
 summary: "Description and timestamps generation using Gemini & GitHub Actions"
-tags:
-    [
-    "automation",
-    "youtube api",
-    "gemini",
-    "github actions",
-    "python",
-    "productivity",
-    "content creation",
-    "serverless",
-    "apis",
-    "software engineering"
-    ]
-pin: true
-author: "Yash Barve"
 category: "Technical"
-coverImage: "/blog/automate-youtube-metadata.png"
-coverImageCreditText: "Gemini"
-coverImageCreditLink: "https://gemini.google.com/app"
+pin: false
 ---
 
 # Introduction

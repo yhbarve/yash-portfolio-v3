@@ -5,6 +5,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -12,6 +13,7 @@ import {
 } from "react";
 import {
   applyTheme,
+  getBootThemeIndex,
   pickRandomThemeIndex,
   stopThemeTransition,
   theme,
@@ -23,16 +25,20 @@ type ThemeContextValue = {
 };
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [themeIndex, setThemeIndex] = useState(0);
+  const [themeIndex, setThemeIndex] = useState(() =>
+    typeof document === "undefined" ? 0 : getBootThemeIndex(),
+  );
   const hasAppliedTheme = useRef(false);
 
   const shuffleTheme = useCallback(() => {
     setThemeIndex((current) => pickRandomThemeIndex(current));
   }, []);
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const pair = theme.themes[themeIndex];
 
     if (!hasAppliedTheme.current) {

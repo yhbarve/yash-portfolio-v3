@@ -5,9 +5,11 @@ export const StatusData: string[] = [
   "#UWaterlooAlumnus",
   "F1 Sim Racer",
   "Arijit Aficionado",
-  "Peaks After Midnight",
+  "Former Night Owl",
   "Powered by Coke Zero",
   "Winters >>> Summers",
   "Over-curates Playlists",
   "Obsidian Nerd",
+  "Més que un Culer",
+  
 ];

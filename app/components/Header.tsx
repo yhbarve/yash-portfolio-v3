@@ -6,17 +6,18 @@ export default function Header({
   left,
   center,
   right,
-  back,
+  href,
+  hrefText,
   children,
 }: HeaderInterface) {
   return (
     <div className="relative px-2">
-      {back ? (
+      {href && hrefText ? (
         <Link
-          href="/"
+          href={href}
           className="font-semibold text-secondary mb-2 inline-block w-fit row-hover-underline lg:fixed lg:top-16 lg:left-[calc(50%-21.5rem)] lg:z-10 lg:mb-0 lg:-translate-x-full lg:whitespace-nowrap"
         >
-          Home
+          {hrefText}
         </Link>
       ) : null}
 

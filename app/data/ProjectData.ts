@@ -10,11 +10,13 @@ export const ProjectData: DataRow[] = [
         title: "WatDFS",
         description: "A C++ & FUSE based distributed file system",
         right: "2026",
+        link: "/blog/watdfs"
     },
     {
         title: "Fit4Me",
         description: "A fitness app that also finds you gym buddies",
         right: "2025",
+        link: "https://www.youtube.com/watch?v=_2dJb6zYpTw"
     },
     {
         title: "Portfolio V2",

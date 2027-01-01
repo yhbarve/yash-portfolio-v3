@@ -2,26 +2,8 @@
 title: "Can AI Write a Better Dating Profile Than You?"
 date: "2025-08-09"
 summary: "Keeping human personality intact when AI writes for you"
-tags:
-  [
-    "large language models",
-    "artificial intelligence",
-    "prompt engineering",
-    "natural language processing",
-    "product design",
-    "responsible AI",
-    "case study",
-    "GPT-4o",
-    "Claude",
-    "Gemini",
-    "social implications of cs"
-  ]
-pin: true
-author: "Yash Barve"
 category: "Technical"
-coverImage: "/blog/ai-dating.gif"
-coverImageCreditText: "Bloomberg"
-coverImageCreditLink: "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/i6gOQzxSV3RQ/v1/-999x-999.gif"
+pin: false
 ---
 
 # Introduction
