@@ -42,14 +42,17 @@ export default async function BlogPostPage({
   }
 
   return (
-    <article className="mx-auto w-full max-w-screen-sm px-4 py-8 sm:py-16">
+    <article
+      data-site-content
+      className="mx-auto w-full max-w-screen-sm px-4 py-8 sm:py-16"
+    >
       <Header
         href="/blog"
         hrefText="Writings"
         left={post.title}
         right={<div className="date">{formatPostDate(post.date)}</div>}
       >
-        <div className="mt-8">
+        <div className="mt-8" data-theme-lock>
           <Markdown content={post.content} />
         </div>
       </Header>

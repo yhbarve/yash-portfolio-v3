@@ -14,8 +14,11 @@ import {
 import {
   applyTheme,
   getBootThemeIndex,
+  isValidThemeIndex,
+  persistThemeIndex,
   pickRandomThemeIndex,
   stopThemeTransition,
+  THEME_STORAGE_KEY,
   theme,
   transitionTheme,
 } from "../theme";
@@ -40,6 +43,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useIsomorphicLayoutEffect(() => {
     const pair = theme.themes[themeIndex];
+    persistThemeIndex(themeIndex);
 
     if (!hasAppliedTheme.current) {
       hasAppliedTheme.current = true;
@@ -50,6 +54,76 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     transitionTheme(pair);
     return () => stopThemeTransition();
   }, [themeIndex]);
+
+  useEffect(() => {
+    function onStorage(event: StorageEvent) {
+      if (event.key !== THEME_STORAGE_KEY || event.newValue === null) {
+        return;
+      }
+
+      const nextIndex = Number(event.newValue);
+      if (!isValidThemeIndex(nextIndex)) {
+        return;
+      }
+
+      setThemeIndex(nextIndex);
+    }
+
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+
+  useEffect(() => {
+    let pointerStart: { x: number; y: number } | null = null;
+
+    function isThemeLockedTarget(target: Element) {
+      return Boolean(
+        target.closest(
+          "a, button, input, textarea, select, nextjs-portal, [data-theme-lock]",
+        ),
+      );
+    }
+
+    function onPointerDown(event: PointerEvent) {
+      pointerStart = { x: event.clientX, y: event.clientY };
+    }
+
+    function onPointerUp(event: PointerEvent) {
+      if (event.pointerType === "mouse" && event.button !== 0) {
+        pointerStart = null;
+        return;
+      }
+
+      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) {
+        pointerStart = null;
+        return;
+      }
+
+      if (pointerStart) {
+        const dx = event.clientX - pointerStart.x;
+        const dy = event.clientY - pointerStart.y;
+        pointerStart = null;
+
+        if (dx * dx + dy * dy > 100) {
+          return;
+        }
+      }
+
+      const target = event.target;
+      if (!(target instanceof Element) || isThemeLockedTarget(target)) {
+        return;
+      }
+
+      shuffleTheme();
+    }
+
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("pointerup", onPointerUp);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("pointerup", onPointerUp);
+    };
+  }, [shuffleTheme]);
 
   useEffect(() => {
     const pressedKeys = new Set<string>();

@@ -1,7 +1,7 @@
 ---
 title: "The Illusion of Ownership & The Rise of Digital Gatekeepers"
 date: "2026-02-06"
-summary: "How software gatekeeping are reshaping what “ownership” really means"
+summary: "How software gatekeeping are reshaping what “ownership” really means."
 category: "Personal"
 pin: false
 ---

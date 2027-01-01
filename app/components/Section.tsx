@@ -17,8 +17,11 @@ export default function Section({
   }
 
   return (
-    <div className="header sm:pt-8 pt-4">
-      <div className="flex items-baseline justify-between gap-4 pb-2 pl-2 pr-2">
+    <div className="header sm:pt-8 pt-12">
+      <div
+        data-theme-lock
+        className="flex items-baseline justify-between gap-4 pb-2 pl-2 pr-2"
+      >
         <div className="font-semibold">{title}</div>
         {href ? (
           <Link
@@ -29,7 +32,7 @@ export default function Section({
           </Link>
         ) : null}
       </div>
-      <div className="work-list flex flex-col gap-1 sm:pt-0">
+      <div className="work-list flex flex-col gap-0 sm:gap-1 sm:pt-0">
         {items.map((item) => (
           <Row key={item.title} item={item} />
         ))}

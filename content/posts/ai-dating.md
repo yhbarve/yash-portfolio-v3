@@ -1,7 +1,7 @@
 ---
 title: "Can AI Write a Better Dating Profile Than You?"
 date: "2025-08-09"
-summary: "Keeping human personality intact when AI writes for you"
+summary: "Keeping human personality intact when AI writes for you."
 category: "Technical"
 pin: false
 ---

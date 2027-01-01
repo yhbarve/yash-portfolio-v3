@@ -1,7 +1,7 @@
 ---
 title: "Newcomb’s Paradox: The Wrong Choice I’d Still Make"
 date: "2026-03-18"
-summary: "Breaking down Newcomb’s Paradox and defending the two-boxing strategy"
+summary: "Breaking down Newcomb’s Paradox and defending the two-boxing strategy."
 category: "Personal"
 pin: true
 ---

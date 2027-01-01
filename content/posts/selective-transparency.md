@@ -1,7 +1,7 @@
 ---
 title: "Should Proprietary AI-Based Trading Algorithms Be Disclosed?"
 date: "2026-03-12"
-summary: "Balancing private R&D returns with confidential regulatory supervision"
+summary: "Balancing private R&D returns with confidential regulatory supervision."
 pin: true
 category: "Personal"
 ---

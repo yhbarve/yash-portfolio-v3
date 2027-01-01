@@ -10,45 +10,38 @@ export type ThemePair = {
 export const theme = {
   /**
    * Add background/text color pairs here.
-   * A random pair is chosen on each visit.
+   * The first visit picks a random pair, then that choice is kept.
    * `tag` is only a label so you can tell the pairs apart.
    * Omit it and one is generated from the colors, e.g. "blue-on-black".
    */
   themes: withThemeTags([
-    // f1 themes
+    // custom
     { tag: "scuderia-ferrari", background: "#F91001", text: "#FFFFFF" },
     { tag: "red-bull-racing", background: "#122047", text: "#FFC907" },
     { tag: "mercedes-amg", background: "#111111", text: "#00cfc8" },
     { tag: "aston-martin", background: "#013530", text: "#ecfc03" },
+    { tag: "mumbai-indians", background: "#004283", text: "#FFCC32" },
+    { tag: "csk", background: "#FEEC32", text: "#083191" },
     
     // light on dark
     { tag: "white-on-navy", background: "#222A46", text: "#FFFFFF" },
-    { tag: "mint-on-forest", background: "#14201a", text: "#e4efe6" },
-    { tag: "ice-on-charcoal", background: "#141820", text: "#dce4ee" },
     { tag: "white-on-maroon", background: "#770000", text: "#ffffff" },
     { tag: "gold-on-gray", background: "#525252", text: "#f6d19a" },
     { tag: "cream-on-espresso", background: "#2B1D17", text: "#F3E6D3" },
     { tag: "peach-on-plum", background: "#2E1A36", text: "#FFD9C2" },
-    { tag: "sky-on-midnight", background: "#0D1B2A", text: "#B8DCF5" },
-    { tag: "butter-on-teal", background: "#0F3D3E", text: "#FBE8A6" },
-    { tag: "blush-on-wine", background: "#4A1528", text: "#F9DCE3" },
-    { tag: "lime-on-graphite", background: "#1F2124", text: "#D4F08C" },
     { tag: "lavender-on-indigo", background: "#241F4D", text: "#DDD6FA" },
     { tag: "sand-on-slate", background: "#2F3B45", text: "#F2E3C6" },
     { tag: "aqua-on-deep-sea", background: "#06333D", text: "#BFF0EA" },
-    { tag: "apricot-on-cocoa", background: "#3B2418", text: "#FFC999" },
     { tag: "coral-on-navy", background: "#16213A", text: "#FF9E8A" },
     { tag: "mint-on-plum", background: "#321C3F", text: "#A8F0C6" },
     { tag: "gold-on-forest", background: "#163326", text: "#F2C66D" },
     { tag: "peach-on-teal", background: "#0E3B43", text: "#FFCBA4" },
     { tag: "lime-on-indigo", background: "#1E1B4B", text: "#CDEB8B" },
     { tag: "pink-on-charcoal", background: "#222226", text: "#FFA8C5" },
+    { tag: "blue-on-navy", background: "#080E21", text: "#1AB9E6" },
 
     // dark on light
     { tag: "black-on-white", background: "#ffffff", text: "#0a0a0a" },
-    { tag: "navy-on-ice", background: "#e7eef3", text: "#1b2833" },
-    { tag: "espresso-on-cream", background: "#F7F0E1", text: "#3A261C" },
-    { tag: "forest-on-sage", background: "#DDE8D8", text: "#1E3D2B" },
     { tag: "plum-on-lilac", background: "#EDE4F5", text: "#3F1D5C" },
     { tag: "navy-on-butter", background: "#FCF0C2", text: "#1B2A5C" },
     { tag: "wine-on-blush", background: "#FBE4E6", text: "#6B1532" },
@@ -58,8 +51,6 @@ export const theme = {
     { tag: "charcoal-on-peach", background: "#FFDDC7", text: "#2B2B2F" },
     { tag: "ink-on-sky", background: "#D8ECFA", text: "#10304F" },
     { tag: "maroon-on-sage", background: "#DCE6D2", text: "#6E1423" },
-    { tag: "indigo-on-sand", background: "#F2E6CB", text: "#2E2A7A" },
-    { tag: "navy-on-peach", background: "#FFE0CC", text: "#1F2A56" },
     { tag: "plum-on-mint", background: "#DCF2E6", text: "#4B1D52" },
   ]),
   transitionMs: 240,
@@ -250,15 +241,50 @@ export function pickRandomThemeIndex(currentIndex?: number) {
   return nextIndex;
 }
 
+export const THEME_STORAGE_KEY = "theme-index";
+
+export function isValidThemeIndex(index: number) {
+  return Number.isInteger(index) && index >= 0 && index < theme.themes.length;
+}
+
+export function readStoredThemeIndex() {
+  try {
+    const raw = localStorage.getItem(THEME_STORAGE_KEY);
+    if (raw === null) {
+      return null;
+    }
+
+    const index = Number(raw);
+    return isValidThemeIndex(index) ? index : null;
+  } catch {
+    return null;
+  }
+}
+
+export function persistThemeIndex(index: number) {
+  if (!isValidThemeIndex(index)) {
+    return;
+  }
+
+  document.documentElement.dataset.themeIndex = String(index);
+
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, String(index));
+  } catch {
+    // Safari private mode can block storage; the in-page theme still works.
+  }
+}
+
 export function getBootThemeIndex() {
   const index = Number(document.documentElement.dataset.themeIndex);
 
-  if (
-    Number.isInteger(index) &&
-    index >= 0 &&
-    index < theme.themes.length
-  ) {
+  if (isValidThemeIndex(index)) {
     return index;
+  }
+
+  const storedIndex = readStoredThemeIndex();
+  if (storedIndex !== null) {
+    return storedIndex;
   }
 
   return pickRandomThemeIndex();
@@ -271,7 +297,7 @@ export function getThemeBootScript() {
     colorScheme: isDarkColor(pair.background) ? "dark" : "light",
   }));
 
-  return `(function(){try{var themes=${JSON.stringify(payload)};var i=Math.floor(Math.random()*themes.length);var t=themes[i];var r=document.documentElement;r.dataset.themeIndex=String(i);r.style.setProperty("--background",t.background);r.style.setProperty("--foreground",t.text);r.style.setProperty("--accent",t.text);r.style.colorScheme=t.colorScheme;}catch(e){}})();`;
+  return `(function(){try{var themes=${JSON.stringify(payload)};var i=null;try{var stored=localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});if(stored!==null){var n=Number(stored);if(Number.isInteger(n)&&n>=0&&n<themes.length)i=n;}}catch(e){}if(i===null)i=Math.floor(Math.random()*themes.length);try{localStorage.setItem(${JSON.stringify(THEME_STORAGE_KEY)},String(i));}catch(e){}var t=themes[i];var r=document.documentElement;r.dataset.themeIndex=String(i);r.style.setProperty("--background",t.background);r.style.setProperty("--foreground",t.text);r.style.setProperty("--accent",t.text);r.style.colorScheme=t.colorScheme;}catch(e){}})();`;
 }
 
 let themeAnimationFrame = 0;

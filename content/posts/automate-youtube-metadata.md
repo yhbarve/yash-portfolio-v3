@@ -1,7 +1,7 @@
 ---
 title: "Automating YouTube Metadata Generation"
 date: "2026-07-14"
-summary: "Description and timestamps generation using Gemini & GitHub Actions"
+summary: "Description and timestamps generation using Gemini & GitHub Actions."
 category: "Technical"
 pin: false
 ---

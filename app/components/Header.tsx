@@ -21,7 +21,10 @@ export default function Header({
         </Link>
       ) : null}
 
-      <div className="header flex items-baseline justify-between gap-4 border-b-[0.5px] border-[var(--text-primary)] pb-2">
+      <div
+        data-theme-lock
+        className="header flex items-baseline justify-between gap-4 border-b-[0.5px] border-[var(--text-primary)] pb-2"
+      >
         <div className="flex min-w-0 items-center gap-2">
           <ThemeToggle />
           <div className="font-semibold">{left}</div>

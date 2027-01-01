@@ -1,7 +1,7 @@
 ---
 title: "WatDFS Deepdive"
 date: "2026-04-21"
-summary: "A C++ distributed file system using FUSE and RPCs"
+summary: "A C++ distributed file system using FUSE and RPCs."
 pin: false
 category: "Technical"
 ---

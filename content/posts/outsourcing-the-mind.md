@@ -1,7 +1,7 @@
 ---
 title: "Outsourcing the Mind"
 date: "2026-03-16"
-summary: "How frictionless AI turns active thinkers into passive validators"
+summary: "How frictionless AI turns active thinkers into passive validators."
 pin: true
 category: "Personal"
 ---

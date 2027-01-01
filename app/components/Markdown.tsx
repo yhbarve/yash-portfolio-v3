@@ -18,7 +18,7 @@ function hasClass(className: string | undefined, value: string) {
 
 export default function Markdown({ content }: { content: string }) {
   return (
-    <div>
+    <div data-theme-lock>
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkMath]}
         components={{
