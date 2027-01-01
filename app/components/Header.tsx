@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { HeaderInterface } from "../util/HeaderInterface";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Header({
   left,
@@ -9,20 +10,25 @@ export default function Header({
   children,
 }: HeaderInterface) {
   return (
-    <div className="relative">
+    <div className="relative px-2">
       {back ? (
         <Link
           href="/"
-          className="font-semibold text-secondary fixed top-16 left-[calc(50%-21.5rem)] z-10 hidden -translate-x-full whitespace-nowrap underline decoration-transparent decoration-[0.5px] underline-offset-[3px] transition-[text-decoration-color,color] duration-500 ease-out hover:text-secondary hover:decoration-secondary lg:block"
+          className="font-semibold text-secondary mb-2 inline-block w-fit row-hover-underline lg:fixed lg:top-16 lg:left-[calc(50%-21.5rem)] lg:z-10 lg:mb-0 lg:-translate-x-full lg:whitespace-nowrap"
         >
-          Yash Barve
+          Home
         </Link>
       ) : null}
 
-      <div className="header flex items-baseline justify-between gap-4 border-b border-accent pb-2">
-        <div className="font-semibold">{left}</div>
+      <div className="header flex items-baseline justify-between gap-4 border-b-[0.5px] border-[var(--text-primary)] pb-2">
+        <div className="flex min-w-0 items-center gap-2">
+          <ThemeToggle />
+          <div className="font-semibold">{left}</div>
+        </div>
         {center ? <div>{center}</div> : null}
-        <div className="text-secondary">{right}</div>
+        <div className="flex items-baseline gap-3 text-secondary">
+          {right}
+        </div>
       </div>
 
       {children}

@@ -1,7 +1,7 @@
 ---
 title: "Can AI Write a Better Dating Profile Than You?"
 date: "2025-08-09"
-summary: "designing a profile enhancement assistant with GPT-4o, Claude, and Gemini"
+summary: "Keeping human personality intact when AI writes for you"
 tags:
   [
     "large language models",

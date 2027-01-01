@@ -22,6 +22,7 @@ export default function BlogPage() {
           title={category}
           items={getPostsByCategory(category).map((post) => ({
             title: post.title,
+            description: post.summary,
             link: `/blog/${post.slug}`,
             right: formatPostMonthYear(post.date),
           }))}

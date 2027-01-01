@@ -1,24 +1,49 @@
+import Link from "next/link";
 import { DataRow } from "../util/DataRowInterface";
 
 export default function Row({ item }: { item: DataRow }) {
-  const isExternal = Boolean(item.link?.startsWith("http"));
+  const isExternal = Boolean(
+    item.link?.startsWith("http") || item.link?.startsWith("mailto:"),
+  );
+  const titleHoverUnderline = item.link ? "row-hover-underline" : "";
 
-  return (
-    <div className="flex justify-between gap-4">
-      <a
+  const content = (
+    <>
+      <div className="work-item-left min-w-0 flex-1 flex flex-col">
+        <div
+          className={`work-item-title flex w-fit max-w-full items-center ${titleHoverUnderline}`.trim()}
+        >
+          <div className="font-semibold">{item.title}</div>
+          {item.secondaryTitle ? (
+            <div>, {item.secondaryTitle}</div>
+          ) : null}
+        </div>
+        {item.description ? (
+          <div className="work-item-description text-secondary">
+            {item.description}
+          </div>
+        ) : null}
+      </div>
+      <div className="work-item-right shrink-0 text-secondary">{item.right}</div>
+    </>
+  );
+
+  if (item.link) {
+    return (
+      <Link
         href={item.link}
         target={isExternal ? "_blank" : undefined}
         rel={isExternal ? "noopener noreferrer" : undefined}
-        className="work-item-left group min-w-0 flex-1 flex flex-col sm:flex-row underline decoration-transparent decoration-[0.5px] underline-offset-[3px] transition-[text-decoration-color,color] duration-500 ease-out hover:decoration-secondary"
+        className="group flex justify-between gap-4 rounded-md cursor-pointer p-2"
       >
-        <div className="work-item-title">{item.title}</div>
-        {item.description ? (
-          <div className="work-item-description text-secondary transition-colors duration-300 group-hover:text-primary">
-            <span className="hidden sm:inline">,</span> {item.description}
-          </div>
-        ) : null}
-      </a>
-      <div className="work-item-right shrink-0 text-secondary">{item.right}</div>
+        {content}
+      </Link>
+    );
+  }
+
+  return (
+    <div className="flex justify-between gap-4 rounded-md cursor-default p-2">
+      {content}
     </div>
   );
 }

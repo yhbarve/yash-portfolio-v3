@@ -1,7 +1,7 @@
 ---
 title: "Counting to Infinity with Distance Vectors"
 date: "2026-05-05"
-summary: "and how to fix the count-to-infinity problem"
+summary: "And how to fix the count-to-infinity problem. Super interesting stuff!"
 tags:
   [
     "distance vector algorithm",

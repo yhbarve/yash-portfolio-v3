@@ -6,7 +6,7 @@ export const StatusData: string[] = [
   "F1 Sim Racer",
   "Arijit Aficionado",
   "Peaks After Midnight",
-  "Powered by Diet Coke",
+  "Powered by Coke Zero",
   "Winters >>> Summers",
   "Over-curates Playlists",
   "Obsidian Nerd",

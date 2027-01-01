@@ -23,12 +23,12 @@ export default function Markdown({ content }: { content: string }) {
         remarkPlugins={[remarkGfm, remarkMath]}
         components={{
           h1: ({ children }) => (
-            <h1 className="mt-10 mb-3 text-base font-semibold tracking-tight text-primary">
+            <h1 className="mt-10 mb-3 text-base font-semibold tracking-tight">
               {children}
             </h1>
           ),
           h2: ({ children }) => (
-            <h2 className="mt-10 mb-3 font-semibold tracking-tight text-primary">
+            <h2 className="mt-10 mb-3 font-semibold tracking-tight">
               {children}
             </h2>
           ),
@@ -41,12 +41,12 @@ export default function Markdown({ content }: { content: string }) {
             <p className="mb-5">{children}</p>
           ),
           strong: ({ children }) => (
-            <strong className="font-semibold text-primary">{children}</strong>
+            <strong className="font-semibold">{children}</strong>
           ),
           a: ({ href, children }) => (
             <a
               href={href}
-              className="text-primary underline decoration-transparent decoration-[0.5px] underline-offset-[3px] transition-[text-decoration-color] duration-500 ease-out hover:decoration-secondary"
+              className="underline decoration-transparent decoration-[0.5px] underline-offset-[3px] transition-[text-decoration-color] duration-500 ease-out hover:decoration-primary"
               target={href?.startsWith("http") ? "_blank" : undefined}
               rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
             >
@@ -67,7 +67,7 @@ export default function Markdown({ content }: { content: string }) {
             <li className="pl-1.5">{children}</li>
           ),
           blockquote: ({ children }) => (
-            <blockquote className="mb-5 border-l border-secondary/40 pl-4 text-primary italic">
+            <blockquote className="mb-5 border-l border-primary/20 pl-4 italic">
               {children}
             </blockquote>
           ),
@@ -101,7 +101,7 @@ export default function Markdown({ content }: { content: string }) {
             }
 
             return (
-              <code className="rounded bg-secondary/10 px-1.5 py-0.5 font-mono text-[0.9em] text-primary">
+              <code className="rounded bg-primary/10 px-1.5 py-0.5 font-mono text-[0.9em]">
                 {children}
               </code>
             );
@@ -132,14 +132,14 @@ export default function Markdown({ content }: { content: string }) {
             </div>
           ),
           th: ({ children }) => (
-            <th className="border-b border-secondary/30 px-3 py-2 font-semibold text-primary">
+            <th className="border-b border-primary/20 px-3 py-2 font-semibold">
               {children}
             </th>
           ),
           td: ({ children }) => (
-            <td className="border-b border-secondary/15 px-3 py-2">{children}</td>
+            <td className="border-b border-primary/10 px-3 py-2">{children}</td>
           ),
-          hr: () => <hr className="my-10 border-secondary/20" />,
+          hr: () => <hr className="my-10 border-primary/15" />,
           img: ({ src, alt }) => (
             // eslint-disable-next-line @next/next/no-img-element
             <img

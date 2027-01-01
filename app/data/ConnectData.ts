@@ -3,22 +3,22 @@ import { DataRow } from "../util/DataRowInterface";
 export const ConnectData: DataRow[] = [
     {
         title: "X",
-        description: "@yhbarve",
+        secondaryTitle: "@yhbarve",
         link: "https://x.com/yhbarve",
     },
     {
         title: "GitHub",
-        description: "@yhbarve",
+        secondaryTitle: "@yhbarve",
         link: "https://github.com/yhbarve",
     },
     {
         title: "LinkedIn",
-        description: "@yhbarve",
+        secondaryTitle: "@yhbarve",
         link: "https://www.linkedin.com/in/yhbarve/",
     },
     {
         title: "Email",
-        description: "yashbarve011@gmail.com",
+        secondaryTitle: "yashbarve011@gmail.com",
         link: "mailto:yashbarve011@gmail.com",
     }
 ];

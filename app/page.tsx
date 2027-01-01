@@ -4,27 +4,14 @@ import Section from "./components/Section";
 import { EducationData } from "./data/EducationData";
 import { ConnectData } from "./data/ConnectData";
 import { StatusData } from "./data/StatusData";
+import { WorkData } from "./data/WorkData";
+import { ProjectData } from "./data/ProjectData";
 import { formatPostMonthYear, getPinnedPosts } from "./lib/posts";
-import { getPinnedProjects } from "./lib/projects";
-import { getPinnedWork } from "./lib/work";
 
 export default function Home() {
-  const work = getPinnedWork().map((entry) => ({
-    title: entry.title,
-    description: entry.summary,
-    right: entry.right,
-    content: entry.content,
-  }));
-
-  const projects = getPinnedProjects().map((entry) => ({
-    title: entry.title,
-    description: entry.summary,
-    link: `/projects/${entry.slug}`,
-    right: entry.right,
-  }));
-
   const writings = getPinnedPosts().map((post) => ({
     title: post.title,
+    description: post.summary,
     link: `/blog/${post.slug}`,
     right: formatPostMonthYear(post.date),
   }));
@@ -32,20 +19,14 @@ export default function Home() {
   return (
     <div className="max-w-screen-sm mx-auto px-4 py-8 sm:py-16 w-full">
       <Header left="Yash Barve" right={<RotatingText items={StatusData} />} />
-      <Section title="Work" items={work} />
-      <Section
-        title="Projects"
-        hoverTitle="See All"
-        href="/projects"
-        items={projects}
-      />
-      <Section title="Education" items={EducationData} />
+      <Section title="Work" items={WorkData} />
+      <Section title="Projects" items={ProjectData} />
       <Section
         title="Writings"
-        hoverTitle="See All"
-        href="/blog"
         items={writings}
+        href="/blog"
       />
+      <Section title="Education" items={EducationData} />
       <Section title="Connect" items={ConnectData} />
     </div>
   );
