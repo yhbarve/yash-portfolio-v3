@@ -21,7 +21,7 @@ export const ProjectData: DataRow[] = [
     {
         title: "Portfolio V2",
         description: "My previous maximalist website crafted over 3 years.",
-        link: "https://yhbarve.me/",
+        link: "https://yhbarve-v2.vercel.app/",
         right: "2024",
     },
 ];
